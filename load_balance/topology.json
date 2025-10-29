@@ -1,0 +1,30 @@
+{
+    "hosts": {
+        "h1": {"ip": "10.0.1.1/24", "mac": "08:00:00:00:01:01",
+               "commands":["route add default gw 10.0.1.10 dev eth0",
+                           "arp -i eth0 -s 10.0.1.10 08:00:00:00:01:00"]},
+        "h2": {"ip": "10.0.2.2/24", "mac": "08:00:00:00:02:02",
+               "commands":["route add default gw 10.0.2.20 dev eth0",
+                           "arp -i eth0 -s 10.0.2.20 08:00:00:00:02:00"]}
+    },
+    "switches": {
+        "s1": { "runtime_json" : "s1-runtime.json" },
+        "s2": { "runtime_json" : "s2-runtime.json" },
+        "s3": { "runtime_json" : "s3-runtime.json" },
+        "s4": { "runtime_json" : "s4-runtime.json" },
+        "s5": { "runtime_json" : "s5-runtime.json" },
+        "s6": { "runtime_json" : "s6-runtime.json" }
+    },
+    "links": [
+        ["h1", "s1-p1"],     // h1连接到s1的端口1
+        ["s1-p2", "s2-p1"], // s1端口2连接到s2端口1
+        ["s1-p3", "s3-p1"], // s1端口3连接到s3端口1
+        ["s1-p4", "s4-p1"], // s1端口4连接到s4端口1
+        ["s1-p5", "s5-p1"], // s1端口5连接到s5端口1
+        ["s2-p2", "s6-p2"], // s2端口2连接到s6端口2
+        ["s3-p2", "s6-p3"], // s3端口2连接到s6端口3
+        ["s4-p2", "s6-p4"], // s4端口2连接到s6端口4
+        ["s5-p2", "s6-p5"], // s5端口2连接到s6端口5
+        ["h2", "s6-p1"]     // h2连接到s6的端口1
+    ]
+}
